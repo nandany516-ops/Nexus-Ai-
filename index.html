@@ -2,45 +2,105 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NexusAI</title>
 <style>
-body {
-  margin:0;
-  background:#080d1c;
-  color:white;
-  font-family:Arial,sans-serif;
-  text-align:center;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080d1c;
+ color:white;
+ font-family:Arial,sans-serif;
 }
-header {
-  padding:25px;
-  color:#60a5fa;
-  font-size:30px;
-  font-weight:bold;
+header{
+ padding:20px;
+ background:#111a30;
+ color:#60a5fa;
+ font-size:26px;
+ font-weight:bold;
+ text-align:center;
 }
-main {padding:80px 15px}
-h1 {font-size:42px}
-p {color:#cbd5e1;font-size:18px}
-button {
-  background:#2563eb;
-  color:white;
-  padding:15px 30px;
-  border:0;
-  border-radius:10px;
-  font-size:17px;
+#chat{
+ height:75vh;
+ overflow-y:auto;
+ padding:15px;
+}
+.msg{
+ padding:13px;
+ margin:12px 0;
+ border-radius:12px;
+ max-width:85%;
+ line-height:1.5;
+}
+.user{
+ background:#2563eb;
+ margin-left:auto;
+}
+.ai{
+ background:#1e293b;
+ margin-right:auto;
+}
+.bottom{
+ display:flex;
+ padding:12px;
+ background:#111a30;
+ position:fixed;
+ bottom:0;
+ width:100%;
+}
+input{
+ flex:1;
+ padding:14px;
+ border:0;
+ border-radius:10px;
+ font-size:16px;
+}
+button{
+ background:#2563eb;
+ color:white;
+ border:0;
+ padding:14px;
+ border-radius:10px;
+ margin-left:8px;
 }
 </style>
 </head>
 <body>
+
 <header>✦ NexusAI</header>
-<main>
-<h1>Welcome to NexusAI</h1>
-<p>Your Future. Your Intelligence. Your AI.</p>
-<p>Meet your new AI assistant.</p>
-<button onclick="alert('NexusAI Coming Soon!')">
-Get Started
-</button>
-</main>
-<footer>© 2026 NexusAI | Created by Nandan Yadav</footer>
+
+<div id="chat">
+<div class="msg ai">
+Hello! Welcome to NexusAI 🤖<br>
+How can I help you today?
+</div>
+</div>
+
+<div class="bottom">
+<input id="message" placeholder="Ask NexusAI anything...">
+<button onclick="send()">Send</button>
+</div>
+
+<script>
+function send(){
+ const input=document.getElementById("message");
+ const chat=document.getElementById("chat");
+ const msg=input.value.trim();
+
+ if(!msg)return;
+
+ chat.innerHTML +=
+ '<div class="msg user"></div>';
+
+ chat.lastElementChild.textContent=msg;
+
+ chat.innerHTML +=
+ '<div class="msg ai">NexusAI chat interface is ready! AI service connection is the next step. 🚀</div>';
+
+ input.value="";
+ chat.scrollTop=chat.scrollHeight;
+}
+</script>
+
 </body>
 </html>
